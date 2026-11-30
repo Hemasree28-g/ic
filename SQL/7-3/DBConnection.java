@@ -7,7 +7,7 @@ public class DBConnection {
             con = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/bank",
                 "root",
-                "root"
+                "Admin@123"
             );
             System.out.println("Database Connected Successfully");
         } catch (Exception e) {

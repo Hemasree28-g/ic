@@ -34,6 +34,7 @@ class BankAccount {
 public class Valid {
     public static void main(String[] args) {
         BankAccount b = new BankAccount();
+        b.setAccountHolder("hema");
         b.getAccountHolder();
         b.getBalance();
         b.deposit(500);
