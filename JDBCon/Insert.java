@@ -8,7 +8,7 @@ public class Insert {
             Connection con = DriverManager.getConnection(url,username,password);
             System.out.println("connected........");
             Statement st = con.createStatement();
-            String query = "Insert INTO students VALUES(65,'hema',19)"
+            String query = "Insert INTO students VALUES(65,'hema',19)";
             int row = st.executeUpdate(query);
             con.close();
         }
