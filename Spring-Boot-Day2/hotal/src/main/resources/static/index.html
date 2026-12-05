@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Hotel Booking Management</h1>
+        <p>Manage your hotel reservations easily</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Booking Form -->
+        <section class="form-section">
+            <h2 id="formTitle">Add New Booking</h2>
+
+            <form id="bookingForm">
+
+                <input type="hidden" id="bookingId">
+
+                <label>Customer Name</label>
+                <input type="text" id="customerName" placeholder="Enter customer name" required>
+
+                <label>Phone Number</label>
+                <input type="text" id="phoneNumber" placeholder="Enter phone number" required>
+
+                <label>Room Number</label>
+                <input type="text" id="roomNumber" placeholder="Enter room number" required>
+
+                <label>Check-in Date</label>
+                <input type="date" id="checkInDate" required>
+
+                <label>Check-out Date</label>
+                <input type="date" id="checkOutDate" required>
+
+                <button type="submit" id="submitBtn">Add Booking</button>
+                <button type="button" id="cancelBtn" class="cancel-btn" hidden>
+                    Cancel Edit
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Booking List -->
+        <section class="booking-section">
+
+            <h2>All Bookings</h2>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by customer or room number..."
+            >
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Room</th>
+                            <th>Check-in</th>
+                            <th>Check-out</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bookingTable">
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
