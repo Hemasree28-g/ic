@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fitness Equipment Management</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Fitness Equipment Management</h1>
+    <p>Manage Your Fitness Equipment Easily</p>
+</header>
+
+<div class="container">
+
+    <h2 id="formTitle">Add Fitness Equipment</h2>
+
+    <form id="equipmentForm">
+
+        <input type="hidden" id="equipmentId">
+
+        <div class="form-group">
+            <label>Equipment Name</label>
+            <input type="text" id="equipmentName"
+                   placeholder="Enter equipment name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Equipment Category</label>
+            <input type="text" id="equipmentCategory"
+                   placeholder="Enter category" required>
+        </div>
+
+        <div class="form-group">
+            <label>Brand</label>
+            <input type="text" id="brand"
+                   placeholder="Enter brand" required>
+        </div>
+
+        <div class="form-group">
+            <label>Equipment Code</label>
+            <input type="text" id="equipmentCode"
+                   placeholder="Enter equipment code" required>
+        </div>
+
+        <div class="form-group">
+            <label>Rental Price Per Day</label>
+            <input type="number" id="rentalPricePerDay"
+                   placeholder="Enter rental price" min="0" step="0.01" required>
+        </div>
+
+        <div class="form-group">
+            <label>Available Quantity</label>
+            <input type="number" id="availableQuantity"
+                   placeholder="Enter quantity" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Equipment Condition</label>
+            <select id="equipmentCondition" required>
+                <option value="">Select Condition</option>
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Poor">Poor</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Availability Status</label>
+            <select id="availabilityStatus" required>
+                <option value="true">Available</option>
+                <option value="false">Not Available</option>
+            </select>
+        </div>
+
+        <div class="buttons">
+
+            <button type="submit" id="submitBtn">
+                Add Equipment
+            </button>
+
+            <button type="button" onclick="resetForm()">
+                Clear
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<div class="container">
+
+    <h2>Fitness Equipment List</h2>
+
+    <button class="refresh-btn" onclick="getAllEquipment()">
+        Refresh Equipment
+    </button>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Brand</th>
+                    <th>Code</th>
+                    <th>Price/Day</th>
+                    <th>Quantity</th>
+                    <th>Condition</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="equipmentTable">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
