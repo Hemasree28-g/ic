@@ -1,23 +1,25 @@
-package set2;
-import java.util.Arrays;
+package set1;
+import java.util.Scanner;
 public class Task3 {
-    static void reverse(int[] arr, int start, int end) {
-        while (start < end) {
-            int temp = arr[start];
-            arr[start] = arr[end];
-            arr[end] = temp;
-            start++;
-            end--;
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter start and end: ");
+        int start = sc.nextInt();
+        int end = sc.nextInt();
+        for (int n = start; n <= end; n++) {
+            if (n < 2)
+                continue;
+            boolean prime = true;
+            for (int i = 2; i <= n / i; i++) {
+                if (n % i == 0) {
+                    prime = false;
+                    break;
+                }
+            }
+            if (prime) {
+                System.out.print(n + " ");
+            }
         }
     }
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3, 4, 5};
-        int k = 2;
-        int n = arr.length;
-        k = k % n;
-        reverse(arr, 0, n - 1);
-        reverse(arr, 0, k - 1);
-        reverse(arr, k, n - 1);
-        System.out.println(Arrays.toString(arr));
-    }
 }
+

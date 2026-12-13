@@ -1,25 +1,20 @@
-package set2;
+package set1;
 import java.util.HashSet;
 public class Task10 {
     public static void main(String[] args) {
-        int[] arr = {100, 4, 200, 1, 3, 2};
-        HashSet<Integer> set = new HashSet<>();
-        for (int num : arr) {
-            set.add(num);
-        }
+        String s = "abcabcbb";
+        HashSet<Character> set = new HashSet<>();
+        int left = 0;
         int max = 0;
-        for (int num : set) {
-            if (!set.contains(num - 1)) {
-                int count = 1;
-                int current = num;
-                while (set.contains(current + 1)) {
-                    current++;
-                    count++;
-                }
-                max = Math.max(max, count);
+        for (int right = 0; right < s.length(); right++) {
+            while (set.contains(s.charAt(right))) {
+                set.remove(s.charAt(left));
+                left++;
             }
+            set.add(s.charAt(right));
+            max = Math.max(max, right - left + 1);
         }
-        System.out.println("Longest Sequence: " + max);
+        System.out.println("Longest Length: " + max);
     }
 }
 

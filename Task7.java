@@ -1,26 +1,17 @@
-package set2;
-import java.util.Arrays;
+package set1;
 public class Task7 {
     public static void main(String[] args) {
-        int[] a = {1, 3, 5};
-        int[] b = {2, 4, 6};
-        int n = a.length;
-        int m = b.length;
-        int[] result = new int[n + m];
-        int i = 0, j = 0, k = 0;
-        while (i < n && j < m) {
-            if (a[i] < b[j]) {
-                result[k++] = a[i++];
-            } else {
-                result[k++] = b[j++];
+        String s = "banana";
+        int[] freq = new int[256];
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i)]++;
+        }
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (freq[ch] != 0) {
+                System.out.print(ch + "=" + freq[ch] + " ");
+                freq[ch] = 0;
             }
         }
-        while (i < n) {
-            result[k++] = a[i++];
-        }
-        while (j < m) {
-            result[k++] = b[j++];
-        }
-        System.out.println(Arrays.toString(result));
     }
 }

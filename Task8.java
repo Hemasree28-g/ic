@@ -1,22 +1,19 @@
-package set2;
-import java.util.HashMap;
+package set1;
 import java.util.Arrays;
 public class Task8 {
     public static void main(String[] args) {
-        int[] arr = {2, 7, 11, 15};
-        int target = 9;
-        HashMap<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < arr.length; i++) {
-            int complement = target - arr[i];
-            if (map.containsKey(complement)) {
-                System.out.println(Arrays.toString(
-                    new int[]{map.get(complement), i}
-                ));
-                return;
-            }
-            map.put(arr[i], i);
+        String s1 = "Dormitory";
+        String s2 = "Dirty room";
+        s1 = s1.toLowerCase().replace(" ", "");
+        s2 = s2.toLowerCase().replace(" ", "");
+        char[] a = s1.toCharArray();
+        char[] b = s2.toCharArray();
+        Arrays.sort(a);
+        Arrays.sort(b);
+        if (Arrays.equals(a, b)) {
+            System.out.println("Anagram");
+        } else {
+            System.out.println("Not Anagram");
         }
-        System.out.println("No pair found");
     }
 }
-

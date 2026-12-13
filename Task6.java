@@ -1,22 +1,25 @@
-package set2;
+package set1;
 public class Task6 {
     public static void main(String[] args) {
-        String s = "swiss";
-        int[] freq = new int[256];
-        for (int i = 0; i < s.length(); i++) {
-            freq[s.charAt(i)]++;
-        }
-        char result = '\0';
-        for (int i = 0; i < s.length(); i++) {
-            if (freq[s.charAt(i)] == 1) {
-                result = s.charAt(i);
-                break;
+        int[] arr = {1, 2, 2, 3, 4, 4, 5};
+        int n = arr.length;
+        int k = 0;
+        for (int i = 0; i < n; i++) {
+            boolean found = false;
+            for (int j = 0; j < k; j++) {
+                if (arr[i] == arr[j]) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                arr[k] = arr[i];
+                k++;
             }
         }
-        if (result != '\0') {
-            System.out.println("First Non-Repeating: " + result);
-        } else {
-            System.out.println("No Non-Repeating Character");
+        System.out.print("Unique elements: ");
+        for (int i = 0; i < k; i++) {
+            System.out.print(arr[i] + " ");
         }
     }
 }
