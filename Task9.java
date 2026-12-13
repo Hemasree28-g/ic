@@ -1,31 +1,21 @@
-package set3;
+package set4;
+import java.util.*;
 public class Task9 {
     public static void main(String[] args) {
-        int[] arr = {4, 5, 6, 7, 0, 1, 2};
-        int target = 0;
-        int low = 0;
-        int high = arr.length - 1;
-        int result = -1;
-        while (low <= high) {
-            int mid = (low + high) / 2;
-            if (arr[mid] == target) {
-                result = mid;
-                break;
-            }
-            if (arr[low] <= arr[mid]) {
-                if (target >= arr[low] && target < arr[mid]) {
-                    high = mid - 1;
-                } else {
-                    low = mid + 1;
-                }
-            } else {
-                if (target > arr[mid] && target <= arr[high]) {
-                    low = mid + 1;
-                } else {
-                    high = mid - 1;
+        String s = "leetcode";
+        Set<String> dict = new HashSet<>();
+        dict.add("leet");
+        dict.add("code");
+        boolean[] dp = new boolean[s.length() + 1];
+        dp[0] = true;
+        for (int i = 1; i <= s.length(); i++) {
+            for (int j = 0; j < i; j++) {
+                if (dp[j] && dict.contains(s.substring(j, i))) {
+                    dp[i] = true;
+                    break;
                 }
             }
         }
-        System.out.println("Index: " + result);
+        System.out.println(dp[s.length()]);
     }
 }

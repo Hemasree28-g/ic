@@ -1,22 +1,22 @@
-package set3;
-import java.util.*;
+package set4;
+import java.util.Scanner;
 public class Task2 {
-    static  int gcd(int a,int b){
-        while(b!=0){
-            int temp=b;
-            b=a%b;
-            a=temp;
-        }
-        return a;
+    static long power(long x, int n) {
+        if (n == 0)
+            return 1;
+        long half = power(x, n / 2);
+        if (n % 2 == 0)
+            return half * half;
+        else
+            return x * half * half;
     }
     public static void main(String[] args) {
-        Scanner sc=new Scanner(System.in);
-        System.out.println("enter 2 numbers:");
-        int a=sc.nextInt();
-        int b=sc.nextInt();
-        int g=gcd(a,b);
-        int l=(a/g)*b;
-        System.out.println("gcd="+g);
-        System.out.println("lcm="+l);
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter X: ");
+        long x = sc.nextLong();
+        System.out.print("Enter N: ");
+        int n = sc.nextInt();
+        System.out.println("Answer: " + power(x, n));
     }
 }
+

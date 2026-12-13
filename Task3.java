@@ -1,36 +1,29 @@
-package set3;
+package set4;
+import java.util.Arrays;
 public class Task3 {
-        public static void main(String[] args) {
-            int[][] a={
-                {1,2},
-                {3,4}
-            };
-            int[][] b={
-                {5,6},
-                {7,8}
-            };
-            int r1=a.length;
-            int c1=a[0].length;
-            int r2=b.length;
-            int c2=b[0].length;
-            if(c1 !=r2){
-                System.out.println("multiplication not possible...");
-                return;
+    public static void main(String[] args) {
+        int[] arr = {0, 2, 1, 2, 0};
+        int low = 0;
+        int mid = 0;
+        int high = arr.length - 1;
+        while (mid <= high) {
+            if (arr[mid] == 0) {
+                int temp = arr[low];
+                arr[low] = arr[mid];
+                arr[mid] = temp;
+                low++;
+                mid++;
             }
-            int[][] result=new int[r1][c2];
-            for(int i=0;i<r1;i++){
-                for(int j=0;j<c2;j++){
-                    for(int k=0;k<c1;k++){
-                        result[i][j]+=a[i][k]*b[k][j];
-                    }
-                }
+            else if (arr[mid] == 1) {
+                mid++;
             }
-            for(int i=0;i<r1;i++){
-                for(int j=0;j<c2;j++){
-                    System.out.println(result[i][j]+" ");
-                }
-                System.out.println();
+            else {
+                int temp = arr[mid];
+                arr[mid] = arr[high];
+                arr[high] = temp;
+                high--;
             }
         }
-    
+        System.out.println(Arrays.toString(arr));
+    }
 }

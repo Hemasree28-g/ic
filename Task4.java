@@ -1,37 +1,32 @@
-package set3;
-public class Task4 {
+package set4;
+public class Task4{
     public static void main(String[] args) {
-    int[][] a={
-        {1,2},
-        {2,1}
-    };
-    int r=a.length;
-    int c=a[0].length;
-    int[][] t=new int[c][r];
-    for(int i=0;i<r;i++){
-        for(int j=0;j<c;j++){
-            t[j][i]=a[i][j];
-        }
-    }
-    System.out.println("transpose:");
-    for(int i=0;i<c;i++){
-        for(int j=0;j<r;j++){
-            System.out.println(t[i][j]+" ");
-        }
-        System.out.println();
-    }
-    boolean symmetric=true;
-    if(r !=c){
-        symmetric=false;
-    }else{
-        for(int i=0;i<r;i++){
-            for(int j=0;j<c;j++){
-                if(a[i][j]!=t[i][j]){
-                    symmetric=false;
-                }
+        int[][] arr = {
+            {1, 2, 3},
+            {4, 5, 6},
+            {7, 8, 9}
+        };
+        int top = 0;
+        int bottom = arr.length - 1;
+        int left = 0;
+        int right = arr[0].length - 1;
+        while (top <= bottom && left <= right) {
+            for (int i = left; i <= right; i++)
+                System.out.print(arr[top][i] + " ");
+            top++;
+            for (int i = top; i <= bottom; i++)
+                System.out.print(arr[i][right] + " ");
+            right--;
+            if (top <= bottom) {
+                for (int i = right; i >= left; i--)
+                    System.out.print(arr[bottom][i] + " ");
+                bottom--;
+            }
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--)
+                    System.out.print(arr[i][left] + " ");
+                left++;
             }
         }
     }
-    System.out.println(symmetric ? "symmetric :yes":"symmetric:No");
-}
 }

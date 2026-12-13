@@ -1,21 +1,21 @@
-package set3;
-import java.util.Arrays;
+package set4;
 public class Task8 {
     public static void main(String[] args) {
-        int[] arr = {1, 2, 3, 4};
+        int[] arr = {10, 9, 2, 5, 3, 7, 101, 18};
         int n = arr.length;
-        int[] result = new int[n];
-        int left = 1;
+        int[] dp = new int[n];
         for (int i = 0; i < n; i++) {
-            result[i] = left;
-            left *= arr[i];
+            dp[i] = 1;
         }
-        int right = 1;
-        for (int i = n - 1; i >= 0; i--) {
-            result[i] *= right;
-            right *= arr[i];
+        int max = 1;
+        for (int i = 1; i < n; i++) {
+            for (int j = 0; j < i; j++) {
+                if (arr[i] > arr[j]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+            }
+            max = Math.max(max, dp[i]);
         }
-        System.out.println(Arrays.toString(result));
+        System.out.println("LIS Length: " + max);
     }
 }
-
