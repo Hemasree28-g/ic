@@ -1,21 +1,22 @@
-package set4;
-import java.util.*;
+package set2;
 public class Task6 {
     public static void main(String[] args) {
-        String[] arr = {
-            "eat", "tea", "tan", "ate", "nat", "bat"
-        };
-        HashMap<String, ArrayList<String>> map = new HashMap<>();
-        for (String s : arr) {
-            char[] ch = s.toCharArray();
-            Arrays.sort(ch);
-            String key = new String(ch);
-            if (!map.containsKey(key)) {
-                map.put(key, new ArrayList<>());
-            }
-            map.get(key).add(s);
+        String s = "swiss";
+        int[] freq = new int[256];
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i)]++;
         }
-        System.out.println(map.values());
+        char result = '\0';
+        for (int i = 0; i < s.length(); i++) {
+            if (freq[s.charAt(i)] == 1) {
+                result = s.charAt(i);
+                break;
+            }
+        }
+        if (result != '\0') {
+            System.out.println("First Non-Repeating: " + result);
+        } else {
+            System.out.println("No Non-Repeating Character");
+        }
     }
 }
-

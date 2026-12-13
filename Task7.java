@@ -1,31 +1,26 @@
-package set4;
+package set2;
+import java.util.Arrays;
 public class Task7 {
     public static void main(String[] args) {
-        int[] arr = {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1};
-        int left = 0;
-        int right = arr.length - 1;
-        int leftMax = 0;
-        int rightMax = 0;
-        int water = 0;
-        while (left < right) {
-            if (arr[left] < arr[right]) {
-                if (arr[left] >= leftMax) {
-                    leftMax = arr[left];
-                } else {
-                    water += leftMax - arr[left];
-                }
-                left++;
-            }
-            else {
-                if (arr[right] >= rightMax) {
-                    rightMax = arr[right];
-                } else {
-                    water += rightMax - arr[right];
-                }
-                right--;
+        int[] a = {1, 3, 5};
+        int[] b = {2, 4, 6};
+        int n = a.length;
+        int m = b.length;
+        int[] result = new int[n + m];
+        int i = 0, j = 0, k = 0;
+        while (i < n && j < m) {
+            if (a[i] < b[j]) {
+                result[k++] = a[i++];
+            } else {
+                result[k++] = b[j++];
             }
         }
-        System.out.println("Trapped Water: " + water);
+        while (i < n) {
+            result[k++] = a[i++];
+        }
+        while (j < m) {
+            result[k++] = b[j++];
+        }
+        System.out.println(Arrays.toString(result));
     }
 }
-

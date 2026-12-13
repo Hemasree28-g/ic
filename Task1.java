@@ -1,19 +1,19 @@
-package set4;
+package set2;
 import java.util.Scanner;
 public class Task1 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter decimal number: ");
+        System.out.print("Enter number: ");
         int n = sc.nextInt();
-        String binary = "";
-        if (n == 0) {
-            binary = "0";
+        while (n >= 10) {
+            int sum = 0;
+            while (n > 0) {
+                sum += n % 10;
+                n = n / 10;
+            }
+            n = sum;
         }
-        while (n > 0) {
-            int rem = n % 2;
-            binary = rem + binary;
-            n = n / 2;
-        }
-        System.out.println("Binary: " + binary);
+        System.out.println("Result: " + n);
     }
 }
+

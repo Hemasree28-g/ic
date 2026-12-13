@@ -1,25 +1,25 @@
-package set4;
-import java.util.Arrays;
+package set2;
+import java.util.HashSet;
 public class Task10 {
     public static void main(String[] args) {
-        int[] coins = {1, 2, 5};
-        int amount = 11;
-        int[] dp = new int[amount + 1];
-        Arrays.fill(dp, amount + 1);
-        dp[0] = 0;
-        for (int i = 1; i <= amount; i++) {
-            for (int coin : coins) {
-                if (coin <= i) {
-                    dp[i] = Math.min(dp[i],
-                                    dp[i - coin] + 1);
+        int[] arr = {100, 4, 200, 1, 3, 2};
+        HashSet<Integer> set = new HashSet<>();
+        for (int num : arr) {
+            set.add(num);
+        }
+        int max = 0;
+        for (int num : set) {
+            if (!set.contains(num - 1)) {
+                int count = 1;
+                int current = num;
+                while (set.contains(current + 1)) {
+                    current++;
+                    count++;
                 }
+                max = Math.max(max, count);
             }
         }
-        if (dp[amount] > amount) {
-            System.out.println(-1);
-        } else {
-            System.out.println("Minimum Coins: " + dp[amount]);
-        }
+        System.out.println("Longest Sequence: " + max);
     }
 }
 

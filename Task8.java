@@ -1,21 +1,22 @@
-package set4;
+package set2;
+import java.util.HashMap;
+import java.util.Arrays;
 public class Task8 {
     public static void main(String[] args) {
-        int[] arr = {10, 9, 2, 5, 3, 7, 101, 18};
-        int n = arr.length;
-        int[] dp = new int[n];
-        for (int i = 0; i < n; i++) {
-            dp[i] = 1;
-        }
-        int max = 1;
-        for (int i = 1; i < n; i++) {
-            for (int j = 0; j < i; j++) {
-                if (arr[i] > arr[j]) {
-                    dp[i] = Math.max(dp[i], dp[j] + 1);
-                }
+        int[] arr = {2, 7, 11, 15};
+        int target = 9;
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < arr.length; i++) {
+            int complement = target - arr[i];
+            if (map.containsKey(complement)) {
+                System.out.println(Arrays.toString(
+                    new int[]{map.get(complement), i}
+                ));
+                return;
             }
-            max = Math.max(max, dp[i]);
+            map.put(arr[i], i);
         }
-        System.out.println("LIS Length: " + max);
+        System.out.println("No pair found");
     }
 }
+

@@ -1,22 +1,21 @@
-package set4;
+package set2;
 import java.util.Scanner;
 public class Task2 {
-    static long power(long x, int n) {
-        if (n == 0)
-            return 1;
-        long half = power(x, n / 2);
-        if (n % 2 == 0)
-            return half * half;
-        else
-            return x * half * half;
-    }
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.print("Enter X: ");
-        long x = sc.nextLong();
-        System.out.print("Enter N: ");
+        System.out.print("Enter number: ");
         int n = sc.nextInt();
-        System.out.println("Answer: " + power(x, n));
+        int sum = 0;
+        for (int i = 1; i <= n / 2; i++) {
+            if (n % i == 0) {
+                sum += i;
+            }
+        }
+        if (n > 1 && sum == n) {
+            System.out.println("Perfect Number");
+        } else {
+            System.out.println("Not Perfect Number");
+        }
     }
 }
 

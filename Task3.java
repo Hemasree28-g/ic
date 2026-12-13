@@ -1,29 +1,23 @@
-package set4;
+package set2;
 import java.util.Arrays;
 public class Task3 {
-    public static void main(String[] args) {
-        int[] arr = {0, 2, 1, 2, 0};
-        int low = 0;
-        int mid = 0;
-        int high = arr.length - 1;
-        while (mid <= high) {
-            if (arr[mid] == 0) {
-                int temp = arr[low];
-                arr[low] = arr[mid];
-                arr[mid] = temp;
-                low++;
-                mid++;
-            }
-            else if (arr[mid] == 1) {
-                mid++;
-            }
-            else {
-                int temp = arr[mid];
-                arr[mid] = arr[high];
-                arr[high] = temp;
-                high--;
-            }
+    static void reverse(int[] arr, int start, int end) {
+        while (start < end) {
+            int temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+            start++;
+            end--;
         }
+    }
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5};
+        int k = 2;
+        int n = arr.length;
+        k = k % n;
+        reverse(arr, 0, n - 1);
+        reverse(arr, 0, k - 1);
+        reverse(arr, k, n - 1);
         System.out.println(Arrays.toString(arr));
     }
 }
